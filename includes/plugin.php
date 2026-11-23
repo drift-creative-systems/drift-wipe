@@ -19,15 +19,15 @@ defined( 'ABSPATH' ) || exit;
  */
 function drift_wipe_get_styles() {
 	$styles = array(
-		'fade'        => __( 'Fade', 'drift-wipe' ),
-		'slide-up'    => __( 'Slide Up', 'drift-wipe' ),
-		'slide-down'  => __( 'Slide Down', 'drift-wipe' ),
-		'slide-left'  => __( 'Slide Left', 'drift-wipe' ),
-		'slide-right' => __( 'Slide Right', 'drift-wipe' ),
-		'curtain'     => __( 'Curtain', 'drift-wipe' ),
-		'shutter'     => __( 'Shutter', 'drift-wipe' ),
-		'diagonal'    => __( 'Diagonal', 'drift-wipe' ),
-		'circle'      => __( 'Circle Reveal', 'drift-wipe' ),
+		'fade'        => __( 'Fade', 'drift-creative-systems-wipe' ),
+		'slide-up'    => __( 'Slide Up', 'drift-creative-systems-wipe' ),
+		'slide-down'  => __( 'Slide Down', 'drift-creative-systems-wipe' ),
+		'slide-left'  => __( 'Slide Left', 'drift-creative-systems-wipe' ),
+		'slide-right' => __( 'Slide Right', 'drift-creative-systems-wipe' ),
+		'curtain'     => __( 'Curtain', 'drift-creative-systems-wipe' ),
+		'shutter'     => __( 'Shutter', 'drift-creative-systems-wipe' ),
+		'diagonal'    => __( 'Diagonal', 'drift-creative-systems-wipe' ),
+		'circle'      => __( 'Circle Reveal', 'drift-creative-systems-wipe' ),
 	);
 
 	/**
@@ -43,7 +43,7 @@ function drift_wipe_get_styles() {
 	$styles = (array) apply_filters( 'drift_wipe_styles', $styles );
 	unset( $styles['none'] );
 
-	return array( 'none' => __( 'None (disabled)', 'drift-wipe' ) ) + $styles;
+	return array( 'none' => __( 'None (disabled)', 'drift-creative-systems-wipe' ) ) + $styles;
 }
 
 /**
@@ -56,15 +56,15 @@ function drift_wipe_get_styles() {
 function drift_wipe_get_speeds() {
 	return array(
 		'fast'   => array(
-			'label'      => __( 'Fast', 'drift-wipe' ),
+			'label'      => __( 'Fast', 'drift-creative-systems-wipe' ),
 			'multiplier' => '0.6',
 		),
 		'normal' => array(
-			'label'      => __( 'Normal', 'drift-wipe' ),
+			'label'      => __( 'Normal', 'drift-creative-systems-wipe' ),
 			'multiplier' => '1',
 		),
 		'slow'   => array(
-			'label'      => __( 'Slow', 'drift-wipe' ),
+			'label'      => __( 'Slow', 'drift-creative-systems-wipe' ),
 			'multiplier' => '1.5',
 		),
 	);
@@ -155,7 +155,7 @@ function drift_wipe_register_settings() {
 	// No label_for: the field is a fieldset of radio cards with its own legend.
 	add_settings_field(
 		'drift_wipe_style',
-		__( 'Transition style', 'drift-wipe' ),
+		__( 'Transition style', 'drift-creative-systems-wipe' ),
 		'drift_wipe_render_style_field',
 		DRIFT_WIPE_PAGE_SLUG,
 		'drift_wipe_main'
@@ -163,7 +163,7 @@ function drift_wipe_register_settings() {
 
 	add_settings_field(
 		'drift_wipe_speed',
-		__( 'Speed', 'drift-wipe' ),
+		__( 'Speed', 'drift-creative-systems-wipe' ),
 		'drift_wipe_render_speed_field',
 		DRIFT_WIPE_PAGE_SLUG,
 		'drift_wipe_main',
@@ -172,7 +172,7 @@ function drift_wipe_register_settings() {
 
 	add_settings_field(
 		'drift_wipe_colour',
-		__( 'Overlay colour', 'drift-wipe' ),
+		__( 'Overlay colour', 'drift-creative-systems-wipe' ),
 		'drift_wipe_render_colour_field',
 		DRIFT_WIPE_PAGE_SLUG,
 		'drift_wipe_main',
@@ -181,7 +181,7 @@ function drift_wipe_register_settings() {
 
 	add_settings_field(
 		'drift_wipe_skip_front_page',
-		__( 'Front page', 'drift-wipe' ),
+		__( 'Front page', 'drift-creative-systems-wipe' ),
 		'drift_wipe_render_skip_front_page_field',
 		DRIFT_WIPE_PAGE_SLUG,
 		'drift_wipe_main'
@@ -237,8 +237,8 @@ add_action( 'admin_menu', 'drift_wipe_add_menu' );
  */
 function drift_wipe_add_menu() {
 	add_options_page(
-		__( 'Drift: Wipe', 'drift-wipe' ),
-		__( 'Drift: Wipe', 'drift-wipe' ),
+		__( 'Drift: Wipe', 'drift-creative-systems-wipe' ),
+		__( 'Drift: Wipe', 'drift-creative-systems-wipe' ),
 		drift_wipe_capability(),
 		DRIFT_WIPE_PAGE_SLUG,
 		'drift_wipe_render_settings_page'
@@ -253,7 +253,7 @@ add_filter( 'plugin_action_links_' . plugin_basename( DRIFT_WIPE_FILE ), 'drift_
  * @return array
  */
 function drift_wipe_add_settings_link( $links ) {
-	$settings_link = '<a href="' . esc_url( admin_url( 'options-general.php?page=' . DRIFT_WIPE_PAGE_SLUG ) ) . '">' . esc_html__( 'Settings', 'drift-wipe' ) . '</a>';
+	$settings_link = '<a href="' . esc_url( admin_url( 'options-general.php?page=' . DRIFT_WIPE_PAGE_SLUG ) ) . '">' . esc_html__( 'Settings', 'drift-creative-systems-wipe' ) . '</a>';
 	array_unshift( $links, $settings_link );
 	return $links;
 }
@@ -350,7 +350,7 @@ function drift_wipe_render_style_field() {
 	$value = get_option( 'drift_wipe_style', 'none' );
 	?>
 	<fieldset aria-describedby="drift_wipe_style-description">
-		<legend class="screen-reader-text"><?php esc_html_e( 'Transition style', 'drift-wipe' ); ?></legend>
+		<legend class="screen-reader-text"><?php esc_html_e( 'Transition style', 'drift-creative-systems-wipe' ); ?></legend>
 		<div class="drift-wipe-styles">
 			<?php foreach ( drift_wipe_get_styles() as $key => $label ) : ?>
 				<label class="drift-wipe-style">
@@ -369,7 +369,7 @@ function drift_wipe_render_style_field() {
 			<?php endforeach; ?>
 		</div>
 		<p class="description" id="drift_wipe_style-description">
-			<?php esc_html_e( 'Plays when a visitor clicks a link to another page on this site. Hover over or tab to a style to preview it. Choose "None" to turn it off.', 'drift-wipe' ); ?>
+			<?php esc_html_e( 'Plays when a visitor clicks a link to another page on this site. Hover over or tab to a style to preview it. Choose "None" to turn it off.', 'drift-creative-systems-wipe' ); ?>
 		</p>
 	</fieldset>
 	<?php
@@ -389,7 +389,7 @@ function drift_wipe_render_speed_field() {
 		<?php endforeach; ?>
 	</select>
 	<p class="description" id="drift_wipe_speed-description">
-		<?php esc_html_e( 'How quickly the overlay moves, for every style.', 'drift-wipe' ); ?>
+		<?php esc_html_e( 'How quickly the overlay moves, for every style.', 'drift-creative-systems-wipe' ); ?>
 	</p>
 	<?php
 }
@@ -404,7 +404,7 @@ function drift_wipe_render_colour_field() {
 	?>
 	<input type="text" class="drift-wipe-colour-picker" name="drift_wipe_colour" id="drift_wipe_colour" value="<?php echo esc_attr( $value ); ?>" data-default-color="<?php echo esc_attr( DRIFT_WIPE_DEFAULT_COLOUR ); ?>" aria-describedby="drift_wipe_colour-description" />
 	<p class="description" id="drift_wipe_colour-description">
-		<?php esc_html_e( 'Background colour of the overlay.', 'drift-wipe' ); ?>
+		<?php esc_html_e( 'Background colour of the overlay.', 'drift-creative-systems-wipe' ); ?>
 	</p>
 	<?php
 }
@@ -419,10 +419,10 @@ function drift_wipe_render_skip_front_page_field() {
 	?>
 	<label for="drift_wipe_skip_front_page">
 		<input type="checkbox" name="drift_wipe_skip_front_page" id="drift_wipe_skip_front_page" value="1" aria-describedby="drift_wipe_skip_front_page-description" <?php checked( (bool) $value ); ?> />
-		<?php esc_html_e( 'Don\'t play the entrance animation on the front page', 'drift-wipe' ); ?>
+		<?php esc_html_e( 'Don\'t play the entrance animation on the front page', 'drift-creative-systems-wipe' ); ?>
 	</label>
 	<p class="description" id="drift_wipe_skip_front_page-description">
-		<?php esc_html_e( 'Turn this on if your theme already has its own front page loader or intro, so the two don\'t overlap.', 'drift-wipe' ); ?>
+		<?php esc_html_e( 'Turn this on if your theme already has its own front page loader or intro, so the two don\'t overlap.', 'drift-creative-systems-wipe' ); ?>
 	</p>
 	<?php
 }
@@ -451,9 +451,9 @@ function drift_wipe_render_settings_page() {
 					<?php
 					printf(
 						/* translators: 1: the opt-out CSS class, 2: name of the checkbox on the edit screen */
-						esc_html__( 'To stop a link playing the transition, add the %1$s class to it. To turn it off for a whole page, tick %2$s on that page\'s edit screen.', 'drift-wipe' ),
+						esc_html__( 'To stop a link playing the transition, add the %1$s class to it. To turn it off for a whole page, tick %2$s on that page\'s edit screen.', 'drift-creative-systems-wipe' ),
 						'<code>no-transition</code>',
-						'<strong>' . esc_html__( 'Turn off the page transition', 'drift-wipe' ) . '</strong>'
+						'<strong>' . esc_html__( 'Turn off the page transition', 'drift-creative-systems-wipe' ) . '</strong>'
 					);
 					?>
 				</p>
@@ -492,7 +492,7 @@ add_action( 'add_meta_boxes', 'drift_wipe_add_meta_box' );
 function drift_wipe_add_meta_box() {
 	add_meta_box(
 		'drift-wipe',
-		__( 'Page transition', 'drift-wipe' ),
+		__( 'Page transition', 'drift-creative-systems-wipe' ),
 		'drift_wipe_render_meta_box',
 		drift_wipe_excludable_post_types(),
 		'side',
@@ -512,10 +512,10 @@ function drift_wipe_render_meta_box( $post ) {
 	?>
 	<label for="drift_wipe_disabled">
 		<input type="checkbox" name="drift_wipe_disabled" id="drift_wipe_disabled" value="1" aria-describedby="drift_wipe_disabled-description" <?php checked( $disabled ); ?> />
-		<?php esc_html_e( 'Turn off the page transition', 'drift-wipe' ); ?>
+		<?php esc_html_e( 'Turn off the page transition', 'drift-creative-systems-wipe' ); ?>
 	</label>
 	<p class="description" id="drift_wipe_disabled-description">
-		<?php esc_html_e( 'No transition plays when this page opens, when visitors leave it, or when they click a link to it. Useful for landing pages.', 'drift-wipe' ); ?>
+		<?php esc_html_e( 'No transition plays when this page opens, when visitors leave it, or when they click a link to it. Useful for landing pages.', 'drift-creative-systems-wipe' ); ?>
 	</p>
 	<?php
 }
