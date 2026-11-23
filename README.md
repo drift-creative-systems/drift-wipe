@@ -4,7 +4,7 @@
 
 Free WordPress plugin by **Drift Creative Systems**. Plays a full-screen wipe (Fade, Slide Up/Down/Left/Right, Curtain, Shutter, Diagonal or Circle Reveal) when a visitor clicks a link to another page on the site. There's no AJAX content swap: the browser does a real navigation and the overlay covers and reveals it, so it works with any theme, plugin, cache or analytics setup as-is.
 
-- WordPress.org slug: `drift-wipe` (submission pending)
+- WordPress.org name: **Drift Creative Systems: Wipe – Page Transitions**, slug and text domain `drift-creative-systems-wipe` (submission pending). Everywhere else (admin menu, site, repo) it's **Drift: Wipe**. The main file stays `drift-wipe.php` and the code prefixes stay `drift_wipe_` / `drift-wipe-`.
 - Licence: GPL-2.0-or-later
 - Requires WordPress 6.0+, PHP 7.4+
 
@@ -69,7 +69,7 @@ These are the extension points for the paid add-on, sold outside WordPress.org. 
 - Run **Plugin Check** before every release. The PHPCS-based checks don't work in WordPress Playground (its filesystem can't `flock()`), so use a real install, e.g. WP-CLI with the SQLite drop-in:
   ```sh
   wp plugin install plugin-check --activate
-  wp plugin check drift-wipe --include-low-severity-errors --include-low-severity-warnings \
+  wp plugin check drift-creative-systems-wipe --include-low-severity-errors --include-low-severity-warnings \
     --require=./wp-content/plugins/plugin-check/cli.php
   ```
   Check a copy built from `.distignore`, not the repo, so dev files don't trip the `file_type` check.
@@ -79,7 +79,7 @@ These are the extension points for the paid add-on, sold outside WordPress.org. 
 
 1. Bump the version in **three** places: the `Version:` header, `DRIFT_WIPE_VERSION` and `Stable tag:` in `readme.txt`. Add a changelog entry to both `readme.txt` and `CHANGELOG.md`.
 2. Merge `develop` → `main`, then publish a GitHub release tagged `vX.Y.Z`.
-3. `.github/workflows/release.yml` checks the three versions match, builds `drift-wipe.zip` from `.distignore` and attaches it to the release.
+3. `.github/workflows/release.yml` checks the three versions match, builds `drift-creative-systems-wipe.zip` from `.distignore` and attaches it to the release.
 4. Once approved on WordPress.org, set the repo variable `WPORG_DEPLOY=true` and the secrets `SVN_USERNAME` / `SVN_PASSWORD`. Releases then deploy to SVN automatically, and readme/asset changes on `main` sync on their own (`wporg-assets.yml`).
 
 WordPress.org assets (icon, banners, screenshots) live in `.wordpress-org/`.
