@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-11-28
+
 ### Changed
 - WordPress.org name changed to **Drift Creative Systems: Wipe – Page Transitions**, slug and text domain `drift-creative-systems-wipe`, after the directory review flagged "Drift" on its own as a possible trademark clash. The admin menu, code prefixes, option names and main file (`drift-wipe.php`) are unchanged.
 - Release workflows build and deploy under the new slug.
