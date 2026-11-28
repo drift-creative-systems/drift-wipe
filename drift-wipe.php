@@ -1,16 +1,16 @@
 <?php
 /**
- * Plugin Name:       Drift: Wipe
+ * Plugin Name:       Drift Creative Systems: Wipe – Page Transitions
  * Plugin URI:        https://github.com/drift-creative-systems/drift-wipe
  * Description:       Plays a full-screen wipe (fade, slide, curtain, shutter, diagonal or circle) when a visitor clicks a link to another page on your site. The real page loads underneath, so it works with any theme, cache or analytics setup.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Drift Creative Systems
- * Author URI:        https://driftcreativesystems.co.uk/
+ * Author URI:        https://profiles.wordpress.org/driftcreativesystems/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       drift-wipe
+ * Text Domain:       drift-creative-systems-wipe
  *
  * Copyright © 2026 Drift Creative Systems Ltd
  *
@@ -32,13 +32,13 @@ if ( defined( 'DRIFT_WIPE_VERSION' ) ) {
 	add_action(
 		'admin_notices',
 		function () {
-			echo '<div class="notice notice-error"><p>' . esc_html__( 'Drift: Wipe is installed more than once. Please delete the duplicate plugin folder.', 'drift-wipe' ) . '</p></div>';
+			echo '<div class="notice notice-error"><p>' . esc_html__( 'Drift: Wipe is installed more than once. Please delete the duplicate plugin folder.', 'drift-creative-systems-wipe' ) . '</p></div>';
 		}
 	);
 	return;
 }
 
-define( 'DRIFT_WIPE_VERSION', '1.1.0' );
+define( 'DRIFT_WIPE_VERSION', '1.1.1' );
 define( 'DRIFT_WIPE_FILE', __FILE__ );
 define( 'DRIFT_WIPE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DRIFT_WIPE_URL', plugin_dir_url( __FILE__ ) );
