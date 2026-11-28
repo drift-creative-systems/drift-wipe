@@ -3,7 +3,7 @@
  * Plugin Name:       Drift Creative Systems: Wipe – Page Transitions
  * Plugin URI:        https://github.com/drift-creative-systems/drift-wipe
  * Description:       Plays a full-screen wipe (fade, slide, curtain, shutter, diagonal or circle) when a visitor clicks a link to another page on your site. The real page loads underneath, so it works with any theme, cache or analytics setup.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Drift Creative Systems
@@ -38,7 +38,7 @@ if ( defined( 'DRIFT_WIPE_VERSION' ) ) {
 	return;
 }
 
-define( 'DRIFT_WIPE_VERSION', '1.1.0' );
+define( 'DRIFT_WIPE_VERSION', '1.1.1' );
 define( 'DRIFT_WIPE_FILE', __FILE__ );
 define( 'DRIFT_WIPE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DRIFT_WIPE_URL', plugin_dir_url( __FILE__ ) );

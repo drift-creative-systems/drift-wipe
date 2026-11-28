@@ -4,7 +4,7 @@ Tags: page transitions, transition, animation, page loader, fade
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -105,6 +105,9 @@ Yes. After changing the settings, clear your page cache so visitors get the new 
 
 == Changelog ==
 
+= 1.1.1 =
+* Renamed to Drift Creative Systems: Wipe – Page Transitions for the WordPress.org directory. Your settings are unchanged.
+
 = 1.1.0 =
 * New styles: Slide Down, Slide Left, Slide Right, Shutter, Diagonal and Circle Reveal.
 * Live previews of each style on the settings screen.
@@ -120,6 +123,9 @@ Yes. After changing the settings, clear your page cache so visitors get the new 
 * First public release: Fade, Slide Up and Curtain transitions, overlay colour, front page option and per-link opt-out.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+New plugin name for the WordPress.org directory. No changes to your settings.
 
 = 1.1.0 =
 Six new styles, live previews, a speed setting and a per-page off switch.
